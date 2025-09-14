@@ -72,8 +72,8 @@ pub fn main() !void {
                 // window is too small to do anything
 
                 const winsize_pix = pix.PixelDims.fromTermDims(winsize.?);
-                if (winsize_pix.width < game.map_size_with_border.width or
-                    winsize_pix.height < game.map_size_with_border.height)
+                if (winsize_pix.width < game.map_size.width or
+                    winsize_pix.height < game.map_size.height)
                 {
                     continue :main_loop;
                 }
