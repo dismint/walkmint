@@ -4,8 +4,8 @@ const posix = std.posix;
 const pix = @import("pix.zig");
 
 pub const TermDims = struct {
-    width: u16,
-    height: u16,
+    width: usize,
+    height: usize,
 
     pub fn fromPixelDims(pixel_dims: pix.PixelDims) TermDims {
         return TermDims{

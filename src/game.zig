@@ -9,6 +9,15 @@ const CellContent = enum {
 };
 const Cell = struct {
     cell_content: CellContent = CellContent.building,
+
+    pub fn getColor(self: Cell) [3]u8 {
+        return switch (self.cell_content) {
+            .crosswalk => constants.colors.crosswalk,
+            .building => constants.colors.building,
+            .walkway => constants.colors.walkway,
+            .road => constants.colors.road,
+        };
+    }
 };
 
 pub const block_width = 4;
@@ -33,4 +42,8 @@ pub const map_size_with_border = .{
     .height = map_size.height + 2,
 };
 
-pub var game_map = [_]Cell{.{}} ** (map_size.width * map_size.height);
+pub const game_map: [map_size.width * map_size.height]Cell = asn: {
+    var arr: [map_size.width * map_size.height]Cell = [_]Cell{.{}} ** (map_size.width * map_size.height);
+    arr[0] = .{ .cell_content = CellContent.walkway };
+    break :asn arr;
+};
