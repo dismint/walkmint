@@ -68,7 +68,7 @@ pub fn displayGameMap() !void {
             try printFgBgStrAt(
                 offset.width + x,
                 offset.height + (y / 2),
-                "▄",
+                "▀",
                 top_color,
                 bot_color,
             );
