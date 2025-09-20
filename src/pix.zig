@@ -2,6 +2,7 @@ const std = @import("std");
 
 const constants = @import("constants.zig");
 const game = @import("game.zig");
+const person = @import("person.zig");
 const term = @import("term.zig");
 
 pub const PixelDims = struct {
@@ -52,26 +53,58 @@ pub fn printFgBgStrAt(col: usize, row: usize, print_string: []const u8, fg: [3]u
     );
 }
 
-pub fn displayGameMap() !void {
+pub fn printFgStrAt(col: usize, row: usize, print_string: []const u8, fg: [3]u8) !void {
+    try stdout.print(
+        "\x1b[{};{}H\x1b[38;2;{};{};{}m{s}\x1b[0m",
+        .{
+            row,
+            col,
+            fg[0],
+            fg[1],
+            fg[2],
+            print_string,
+        },
+    );
+}
+
+pub fn display() !void {
     var y: usize = 0;
     while (y < game.map_size.height) : (y += 2) {
         var x: usize = 0;
         while (x < game.map_size.width) : (x += 1) {
-            const top_color = game.game_map[y * game.map_size.width + x].getColor();
-            const bot_color = asn: {
+            var top_color = game.game_map[y * game.map_size.width + x].getColor();
+            var bot_color = asn: {
                 if (y + 1 < game.map_size.height) {
                     break :asn game.game_map[(y + 1) * game.map_size.width + x].getColor();
                 } else {
-                    break :asn constants.colors.crosswalk;
+                    break :asn null;
                 }
             };
-            try printFgBgStrAt(
-                offset.width + x,
-                offset.height + (y / 2),
-                "▀",
-                top_color,
-                bot_color,
-            );
+
+            if (person.person.x == x) {
+                if (person.person.y == y) {
+                    top_color = .{ 0, 200, 0 };
+                } else if (person.person.y == y + 1) {
+                    bot_color = .{ 0, 200, 0 };
+                }
+            }
+
+            if (bot_color == null) {
+                try printFgStrAt(
+                    offset.width + x,
+                    offset.height + (y / 2),
+                    "▀",
+                    top_color,
+                );
+            } else {
+                try printFgBgStrAt(
+                    offset.width + x,
+                    offset.height + (y / 2),
+                    "▀",
+                    top_color,
+                    bot_color.?,
+                );
+            }
         }
     }
 }

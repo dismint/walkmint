@@ -4,6 +4,7 @@ const posix = std.posix;
 
 const constants = @import("constants.zig");
 const game = @import("game.zig");
+const person = @import("person.zig");
 const pix = @import("pix.zig");
 const term = @import("term.zig");
 
@@ -55,7 +56,8 @@ pub fn main() !void {
     var winsize: ?term.TermDims = null;
 
     // timeout trackers
-    var last_resize: i128 = std.time.nanoTimestamp();
+    var last_resize = std.time.nanoTimestamp();
+    var last_game_tick = std.time.nanoTimestamp();
 
     main_loop: while (true) {
         std.Thread.sleep(constants.loop_duration_nanosec);
@@ -79,10 +81,23 @@ pub fn main() !void {
                 }
 
                 try pix.init(winsize_pix);
-                try pix.displayGameMap();
+                try pix.display();
             }
 
             last_resize = now_nano;
+        }
+
+        if (now_nano - last_game_tick > constants.game_tick_nanosec) {
+            //  SECTION: update game state
+            game.updateCrosswalk();
+
+            //  SECTION: player movement
+            person.person.walk();
+
+            //  SECTION: render
+            try pix.display();
+
+            last_game_tick = now_nano;
         }
 
         const read_n = posix.read(tty_fd, &buf) catch |err| skip_read: {

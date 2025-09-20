@@ -1,8 +1,11 @@
 pub const loop_duration_nanosec = 16_666_666;
 pub const resize_timeout_nanosec = 500_000_000;
+pub const game_tick_nanosec = 250_000_000;
 
 pub const colors = struct {
-    pub const crosswalk: [3]u8 = .{ 57, 56, 54 };
+    pub const crosswalk_red: [3]u8 = .{ 196, 116, 110 };
+    pub const crosswalk_green: [3]u8 = .{ 138, 154, 123 };
+    pub const crosswalk_yellow: [3]u8 = .{ 196, 178, 138 };
     pub const building: [3]u8 = .{ 101, 133, 148 };
     pub const walkway: [3]u8 = .{ 166, 166, 156 };
     pub const road: [3]u8 = .{ 40, 39, 39 };
