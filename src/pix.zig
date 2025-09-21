@@ -83,9 +83,9 @@ pub fn display() !void {
 
             if (person.person.x == x) {
                 if (person.person.y == y) {
-                    top_color = .{ 0, 200, 0 };
+                    top_color = constants.colors.player;
                 } else if (person.person.y == y + 1) {
-                    bot_color = .{ 0, 200, 0 };
+                    bot_color = constants.colors.player;
                 }
             }
 

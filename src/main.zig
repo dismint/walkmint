@@ -81,7 +81,6 @@ pub fn main() !void {
                 }
 
                 try pix.init(winsize_pix);
-                try pix.display();
             }
 
             last_resize = now_nano;
