@@ -287,8 +287,8 @@ pub fn updateCrosswalk() void {
                     game_map[i].stage_time_left =
                         std.crypto.random.intRangeAtMost(
                             u32,
-                            constants.red_tick_bound.min,
-                            constants.red_tick_bound.max,
+                            constants.greed_tick_bound.min,
+                            constants.greed_tick_bound.max,
                         );
                 },
                 CrosswalkStage.red_green => {
@@ -296,8 +296,8 @@ pub fn updateCrosswalk() void {
                     game_map[i].stage_time_left =
                         std.crypto.random.intRangeAtMost(
                             u32,
-                            8,
-                            16,
+                            constants.yellow_tick_bound.min,
+                            constants.yellow_tick_bound.max,
                         );
                 },
                 CrosswalkStage.red_yellow => {
@@ -305,8 +305,8 @@ pub fn updateCrosswalk() void {
                     game_map[i].stage_time_left =
                         std.crypto.random.intRangeAtMost(
                             u32,
-                            3,
-                            6,
+                            constants.greed_tick_bound.min,
+                            constants.greed_tick_bound.max,
                         );
                 },
                 CrosswalkStage.green_red => {
@@ -314,8 +314,8 @@ pub fn updateCrosswalk() void {
                     game_map[i].stage_time_left =
                         std.crypto.random.intRangeAtMost(
                             u32,
-                            8,
-                            16,
+                            constants.yellow_tick_bound.min,
+                            constants.yellow_tick_bound.max,
                         );
                 },
             }
