@@ -60,10 +60,10 @@ pub fn main() !void {
     var last_game_tick = std.time.nanoTimestamp();
 
     main_loop: while (true) {
-        std.Thread.sleep(constants.loop_duration_nanosec);
-        const now_nano = std.time.nanoTimestamp();
+        std.Thread.sleep(constants.loop_duration_ns);
+        const now_ns = std.time.nanoTimestamp();
 
-        if (winsize == null or now_nano - last_resize > constants.resize_timeout_nanosec) {
+        if (winsize == null or now_ns - last_resize > constants.resize_timeout_ns) {
             term.readWinsize(tty_fd, &read_winsize);
             if (winsize == null or !std.meta.eql(winsize.?, read_winsize)) {
                 winsize = read_winsize;
@@ -83,10 +83,10 @@ pub fn main() !void {
                 try pix.init(winsize_pix);
             }
 
-            last_resize = now_nano;
+            last_resize = now_ns;
         }
 
-        if (now_nano - last_game_tick > constants.game_tick_nanosec) {
+        if (now_ns - last_game_tick > constants.game_tick_ns) {
             //  SECTION: update game state
             game.updateCrosswalk();
 
@@ -96,7 +96,7 @@ pub fn main() !void {
             //  SECTION: render
             try pix.display();
 
-            last_game_tick = now_nano;
+            last_game_tick = now_ns;
         }
 
         const read_n = posix.read(tty_fd, &buf) catch |err| skip_read: {

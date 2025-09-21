@@ -287,8 +287,8 @@ pub fn updateCrosswalk() void {
                     game_map[i].stage_time_left =
                         std.crypto.random.intRangeAtMost(
                             u32,
-                            3,
-                            6,
+                            constants.red_tick_bound.min,
+                            constants.red_tick_bound.max,
                         );
                 },
                 CrosswalkStage.red_green => {

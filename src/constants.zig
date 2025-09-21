@@ -1,6 +1,10 @@
-pub const loop_duration_nanosec = 16_666_666;
-pub const resize_timeout_nanosec = 500_000_000;
-pub const game_tick_nanosec = 100_000_000;
+pub const loop_duration_ns = 16_666_666;
+pub const resize_timeout_ns = 500_000_000;
+pub const game_tick_ns = 100_000_000;
+
+pub const yellow_tick_bound = .{ .min = 2, .max = 4 };
+pub const green_tick_bound = .{ .min = 8, .max = 12 };
+pub const red_tick_bound = .{ .min = 8, .max = 12 };
 
 pub const colors = struct {
     pub const crosswalk_red: [3]u8 = .{ 196, 116, 110 };
