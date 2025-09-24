@@ -4,7 +4,7 @@ const posix = std.posix;
 
 const constants = @import("constants.zig");
 const game = @import("game.zig");
-const person = @import("person.zig");
+const persons = @import("persons.zig");
 const pix = @import("pix.zig");
 const term = @import("term.zig");
 
@@ -14,7 +14,18 @@ pub fn main() !void {
         _ = gpa.detectLeaks();
         _ = gpa.deinit();
     }
-    _ = gpa.allocator();
+    const allocator = gpa.allocator();
+
+    // init
+    try persons.initPersons(allocator);
+    defer {
+        for (persons.persons) |*person| {
+            person.destroyInner(allocator);
+        }
+        allocator.free(persons.persons);
+    }
+
+    const simulate = false;
 
     const stdout = std.io.getStdOut().writer();
     const tty_file = try std.fs.openFileAbsolute("/dev/tty", .{});
@@ -60,7 +71,9 @@ pub fn main() !void {
     var last_game_tick = std.time.nanoTimestamp();
 
     main_loop: while (true) {
-        std.Thread.sleep(constants.loop_duration_ns);
+        if (simulate) {
+            std.Thread.sleep(constants.loop_duration_ns);
+        }
         const now_ns = std.time.nanoTimestamp();
 
         if (winsize == null or now_ns - last_resize > constants.resize_timeout_ns) {
@@ -86,15 +99,28 @@ pub fn main() !void {
             last_resize = now_ns;
         }
 
-        if (now_ns - last_game_tick > constants.game_tick_ns) {
+        if (!simulate or now_ns - last_game_tick > constants.game_tick_ns) {
             //  SECTION: update game state
             game.updateCrosswalk();
 
             //  SECTION: player movement
-            person.person.walk();
+            for (persons.persons, 0..) |*person, i| {
+                if (person.completed_count == 1000) continue;
+                person.tick();
+                try pix.clearRow(i + 2);
+                try pix.moveCursor(0, i + 2);
+                try pix.stdout.print("{s} {d:.2} {d:.2} {}", .{
+                    @typeName(@TypeOf(person.ptr)),
+                    person.getAverageTicks(),
+                    person.getAverageWait(),
+                    person.last_cycle_ticks,
+                });
+            }
 
             //  SECTION: render
-            try pix.display();
+            if (simulate) {
+                try pix.display();
+            }
 
             last_game_tick = now_ns;
         }

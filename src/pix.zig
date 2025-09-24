@@ -2,7 +2,7 @@ const std = @import("std");
 
 const constants = @import("constants.zig");
 const game = @import("game.zig");
-const person = @import("person.zig");
+const persons = @import("persons.zig");
 const term = @import("term.zig");
 
 pub const PixelDims = struct {
@@ -17,13 +17,17 @@ pub const PixelDims = struct {
     }
 };
 
-const stdout = std.io.getStdOut().writer();
+pub const stdout = std.io.getStdOut().writer();
 
 pub var winsize: PixelDims = undefined;
 pub var offset: term.TermDims = undefined;
 
-pub fn printStrAt(col: usize, row: usize, print_string: []const u8) !void {
-    try stdout.print("\x1b[{};{}H{s}", .{ row, col, print_string });
+pub fn clearRow(row: usize) !void {
+    try stdout.print("\x1b[{};1H\x1b[0K", .{row});
+}
+
+pub fn moveCursor(col: usize, row: usize) !void {
+    try stdout.print("\x1b[{};{}H", .{ row, col });
 }
 
 pub fn init(
@@ -81,11 +85,13 @@ pub fn display() !void {
                 }
             };
 
-            if (person.person.x == x) {
-                if (person.person.y == y) {
-                    top_color = constants.colors.player;
-                } else if (person.person.y == y + 1) {
-                    bot_color = constants.colors.player;
+            for (persons.persons) |person| {
+                if (person.x == x) {
+                    if (person.y == y) {
+                        top_color = person.color;
+                    } else if (person.y == y + 1) {
+                        bot_color = person.color;
+                    }
                 }
             }
 

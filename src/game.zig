@@ -324,6 +324,7 @@ pub fn updateCrosswalk() void {
         } else {
             crosswalk_stage = game_map[game_map[i].intersection_leader.?].crosswalk_stage.?;
         }
+
         switch (crosswalk_stage.?) {
             CrosswalkStage.green_red => {
                 if (game_map[i].is_updown.?) {
