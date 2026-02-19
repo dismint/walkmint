@@ -17,7 +17,9 @@ pub const PixelDims = struct {
     }
 };
 
-pub const stdout = std.io.getStdOut().writer();
+var stdout_buffer: [1024]u8 = undefined;
+var stdout_writer = std.fs.File.stdout().writer(&stdout_buffer);
+pub const stdout = &stdout_writer.interface;
 
 pub var winsize: PixelDims = undefined;
 pub var offset: term.TermDims = undefined;

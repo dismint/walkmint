@@ -25,9 +25,24 @@ pub fn main() !void {
         allocator.free(persons.persons);
     }
 
-    const simulate = false;
+    for (std.os.argv) |arg| {
+        std.debug.print("{} {}", .{ std.mem.len(arg), 6 });
+        if (std.mem.eql(u8, arg[0..std.mem.len(arg)], "target")) {
+            std.debug.print("  {s} supity\n", .{arg});
+        } else {
+            std.debug.print("  {s} OHYEAH\n", .{arg});
+        }
+    }
+    if (true) {
+        return;
+    }
 
-    const stdout = std.io.getStdOut().writer();
+    const simulate = true;
+
+    var stdout_buffer: [1024]u8 = undefined;
+    var stdout_writer = std.fs.File.stdout().writer(&stdout_buffer);
+    const stdout = &stdout_writer.interface;
+
     const tty_file = try std.fs.openFileAbsolute("/dev/tty", .{});
     defer tty_file.close();
     const tty_fd = tty_file.handle;
